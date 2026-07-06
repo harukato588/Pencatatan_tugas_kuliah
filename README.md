@@ -1,59 +1,209 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎓 Student Task Manager — TaskMate
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web manajemen tugas kuliah berbasis **Laravel 12** dengan antarmuka modern. Bantu mahasiswa mencatat, memantau, dan menyelesaikan tugas kuliah dengan lebih terorganisir.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- 📋 **Tambah Tugas** — Catat nama tugas, mata kuliah, dan deadline dengan mudah
+- ✅ **Toggle Status** — Tandai tugas sebagai selesai / belum selesai secara real-time
+- 🗑️ **Hapus Tugas** — Hapus tugas yang sudah tidak diperlukan dengan animasi halus
+- 📊 **Statistik Live** — Pantau total tugas, jumlah pending, dan tugas selesai
+- 🔍 **Filter Tugas** — Saring tampilan berdasarkan status (Semua / Pending / Selesai)
+- ⏰ **Indikator Deadline** — Peringatan visual untuk tugas yang hampir atau sudah lewat deadline
+- 🌐 **RESTful API** — Endpoint API lengkap untuk operasi CRUD tugas
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🛠️ Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Layer | Teknologi |
+|---|---|
+| Backend | Laravel 12 (PHP ^8.2) |
+| Auth API | Laravel Sanctum |
+| Frontend | Blade Template + Vanilla JS |
+| Build Tool | Vite |
+| Database | SQLite / MySQL |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 📁 Struktur Project
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```
+student-task-manager/
+├── app/
+│   ├── Http/Controllers/Api/
+│   │   └── TaskController.php     # Controller CRUD tugas
+│   └── Models/
+│       └── Task.php               # Model Task
+├── database/
+│   └── migrations/
+│       └── ..._create_tasks_table.php
+├── resources/
+│   ├── css/app.css                # Styling utama
+│   ├── js/app.js                  # Logika frontend (fetch API)
+│   └── views/tasks.blade.php     # Halaman utama
+├── routes/
+│   └── api.php                    # Definisi API routes
+└── ...
+```
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 🗄️ Struktur Database
 
-## Contributing
+Tabel `tasks`:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| `id` | bigint (PK) | Auto increment |
+| `nama_tugas` | string | Nama tugas kuliah |
+| `mata_kuliah` | string | Nama mata kuliah |
+| `deadline` | date | Batas waktu pengerjaan |
+| `status` | enum | `belum_selesai` / `selesai` |
+| `created_at` | timestamp | Waktu dibuat |
+| `updated_at` | timestamp | Waktu diperbarui |
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🌐 API Endpoints
 
-## Security Vulnerabilities
+Base URL: `/api`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Method | Endpoint | Deskripsi |
+|---|---|---|
+| `GET` | `/tasks` | Ambil semua tugas |
+| `POST` | `/tasks` | Tambah tugas baru |
+| `GET` | `/tasks/{id}` | Ambil detail tugas |
+| `PATCH` | `/tasks/{id}` | Update tugas (termasuk status) |
+| `DELETE` | `/tasks/{id}` | Hapus tugas |
 
-## License
+### Contoh Request — Tambah Tugas
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```http
+POST /api/tasks
+Content-Type: application/json
+
+{
+  "nama_tugas": "Laporan Praktikum",
+  "mata_kuliah": "Pemrograman Web",
+  "deadline": "2026-07-20"
+}
+```
+
+### Contoh Response
+
+```json
+{
+  "id": 1,
+  "nama_tugas": "Laporan Praktikum",
+  "mata_kuliah": "Pemrograman Web",
+  "deadline": "2026-07-20",
+  "status": "belum_selesai",
+  "created_at": "2026-07-06T07:00:00.000000Z",
+  "updated_at": "2026-07-06T07:00:00.000000Z"
+}
+```
+
+---
+
+## 🚀 Cara Instalasi & Menjalankan
+
+### Prasyarat
+
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- SQLite atau MySQL
+
+### Langkah Instalasi
+
+**1. Clone repository**
+```bash
+git clone https://github.com/harukato588/Pencatatan_tugas_kuliah.git
+cd Pencatatan_tugas_kuliah
+```
+
+**2. Install dependensi PHP**
+```bash
+composer install
+```
+
+**3. Salin file environment**
+```bash
+cp .env.example .env
+```
+
+**4. Generate application key**
+```bash
+php artisan key:generate
+```
+
+**5. Konfigurasi database**
+
+Edit file `.env` sesuai kebutuhan:
+
+```env
+# Untuk SQLite (default, mudah digunakan)
+DB_CONNECTION=sqlite
+
+# Untuk MySQL
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=student_task_manager
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+**6. Jalankan migrasi database**
+```bash
+php artisan migrate
+```
+
+**7. Install dependensi Node.js**
+```bash
+npm install
+```
+
+**8. Jalankan aplikasi**
+```bash
+# Jalankan semua sekaligus (Laravel + Vite)
+composer dev
+
+# Atau jalankan terpisah:
+php artisan serve   # Backend di http://localhost:8000
+npm run dev         # Frontend Vite
+```
+
+**9. Buka di browser**
+```
+http://localhost:8000
+```
+
+---
+
+## 📝 Validasi Input API
+
+Saat membuat tugas baru (`POST /api/tasks`), field yang diwajibkan:
+
+| Field | Aturan |
+|---|---|
+| `nama_tugas` | required, string |
+| `mata_kuliah` | required, string |
+| `deadline` | required, format date |
+| `status` | opsional, nilai: `belum_selesai` atau `selesai` |
+
+---
+
+## 👤 Author
+
+**Iqbal Budi Nugroho**
+- GitHub: [@harukato588](https://github.com/harukato588)
+
+---
+
+## 📄 Lisensi
+
+Project ini dibuat untuk keperluan pembelajaran. Lisensi mengikuti [MIT License](https://opensource.org/licenses/MIT).
